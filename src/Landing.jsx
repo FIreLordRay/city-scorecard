@@ -1,4 +1,4 @@
-import { ArrowRight, ClipboardList, Star, LayoutGrid, MapPin, Scale } from 'lucide-react'
+import { ArrowRight, ClipboardList, Star, LayoutGrid, MapPin, Scale, Building2, GraduationCap } from 'lucide-react'
 import NeighborhoodSearch from './NeighborhoodSearch.jsx'
 import { useState } from 'react'
 import { lookupAddress } from './AddressSearch.jsx'
@@ -11,6 +11,12 @@ const DOORS = [
   [LayoutGrid, 'Grade every neighborhood', 'All 77, from A to F.', '#neighborhood-scorecard'],
   [Scale, 'Does income change the wait?', 'Same request, different waits.', '#who-waits-longer'],
   [Star, 'How each service rates', 'Stars from 311 speed and backlog, best to worst.', '#service-ratings'],
+]
+
+// The other two apps in the Pulse suite.
+const SUITE = [
+  [Building2, 'Pulse Rent', 'Is this building safe to rent? Violations, 311 and scofflaw checks by address.', 'https://firelordray.github.io/pulse-rent/'],
+  [GraduationCap, 'Pulse Schools', 'Which Chicago public schools beat the odds for the students they serve.', 'https://firelordray.github.io/pulse-schools/'],
 ]
 
 export default function Landing({ areas, onFound }) {
@@ -50,6 +56,19 @@ export default function Landing({ areas, onFound }) {
             <a href={href}>
               <Icon size={22} aria-hidden="true" />
               <b>{label}</b>
+              <span className="muted">{text}</span>
+              <ArrowRight className="go" size={18} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <h2 className="suite-title">More from Pulse</h2>
+      <ul className="doors suite">
+        {SUITE.map(([Icon, label, text, href]) => (
+          <li key={href}>
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              <Icon size={22} aria-hidden="true" />
+              <b>{label} <span className="visually-hidden">(opens in a new tab)</span></b>
               <span className="muted">{text}</span>
               <ArrowRight className="go" size={18} aria-hidden="true" />
             </a>

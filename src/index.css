@@ -216,6 +216,9 @@ a { color: var(--accent); }
 .doors { list-style: none; margin: 16px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 /* Five doors: the first (free care) spans the row so the rest sit 2 by 2. */
 .doors li:first-child { grid-column: 1 / -1; }
+/* The suite row is two side by side, so neither spans. */
+.doors.suite li:first-child { grid-column: auto; }
+.suite-title { margin: 8px 0 0; font-size: 1.1rem; }
 @media (max-width: 560px) { .doors { grid-template-columns: 1fr; } }
 .doors a { position: relative; display: grid; gap: 6px; height: 100%; box-sizing: border-box; padding: 16px 44px 16px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: var(--text); text-decoration: none; }
 .doors a:hover { border-color: var(--accent); }
